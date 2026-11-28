@@ -1,170 +1,153 @@
 import React from "react";
-import { motion } from "framer-motion";
-import intern from "../assets/intern.webp";
+import { EXPERIENCES, EDUCATION, CERTIFICATIONS } from "../data/portfolioData";
+import { SectionHeader, FadeIn } from "./MotionPrimitives";
 
 const Experience = () => {
-  const experiences = [
-    {
-      role: "Data Anlyst intern",
-      company: "imarticus pvt ltd",
-      period: "Aug 2025 - present",
-      description:
-        "During my internship at Imarticus Pvt. Ltd., I developed and maintained SQL-based ETL workflows, leveraged pandas and NumPy for exploratory data analysis, and created insightful dashboards in Power BI to support data-driven strategy.",
-      technologies: ["SQL", "PYTHON", "EDA", "NUMPY", "PANDAS", "POWER BI"],
-      icon: intern,
-      // isImage: true,
-    },
-  ];
-
-  const education = [
-    {
-      degree: "Bachelor of computer application",
-      institution: "Tilak Maharashtra University",
-      period: "2023 - 2026",
-      description:
-        "Specialized in web technologies and software Appliation. Graduated with honors.",
-      icon: "🎓",
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { x: -20, opacity: 0 },
-    visible: {
-      x: 0,
-      opacity: 1,
-    },
-  };
-
   return (
-    <section id="experience" className="py-20 px-4 md:px-6 bg-gray-800/30">
-      <div className="container mx-auto">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Experience & Education
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-blue-500 mx-auto"></div>
-        </motion.div>
+    <section
+      id="experience"
+      className="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10"
+    >
+      <SectionHeader
+        index="02"
+        label="Experience & Education"
+        title="Where I've"
+        italicWord="contributed"
+        description="Building production recruitment platforms, optimizing Core Web Vitals, and advancing my computer science education."
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Experience */}
-          <div>
-            <h3 className="text-2xl font-semibold mb-8 flex items-center">
-              <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent mr-2">
-                Work Experience
-              </span>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        {/* Work Experience */}
+        <div className="lg:col-span-7">
+          <FadeIn>
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-8">
+              Work Experience
             </h3>
+          </FadeIn>
 
-            <motion.div
-              className="relative"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              {/* Timeline line */}
-              <div className="absolute left-7 top-1 h-full w-0.5 bg-gradient-to-b from-green-400 to-blue-500"></div>
+          <div className="space-y-8">
+            {EXPERIENCES.map((exp, idx) => (
+              <FadeIn key={idx} delay={0.1}>
+                <article className="group relative rounded-2xl border border-white/10 bg-[#111114]/80 p-6 sm:p-8 hover:border-emerald-400/40 transition-colors duration-300">
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl border border-white/10 bg-[#18181c] flex items-center justify-center shrink-0">
+                        <span className="font-serif text-xl text-emerald-400">
+                          EF
+                        </span>
+                      </div>
+                      <div>
+                        <h4 className="text-xl sm:text-2xl font-serif text-[#f4f4f0] tracking-tight">
+                          {exp.role}
+                        </h4>
+                        <p className="text-sm text-emerald-400 font-medium">
+                          {exp.company}
+                        </p>
+                      </div>
+                    </div>
 
-              {experiences.map((exp, index) => (
-                <motion.div
-                  key={index}
-                  variants={itemVariants}
-                  className="mb-10 ml-4 relative"
-                >
-                  {/* Timeline dot */}
-                  {/* Timeline dot */}
-                  {/* Timeline dot */}
-                  <div className="absolute -left-10 top-1 w-14 h-14 rounded-full bg-gray-800 flex items-center justify-center border-2 border-green-400">
-                    <img
-                      src={exp.icon}
-                      alt="Intern Icon"
-                      className="w-10 h-10 object-contain rounded-full"
-                    />
-                  </div>
-
-                  <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border-l-4 border-green-400">
-                    <h4 className="text-xl font-semibold mb-1">{exp.role}</h4>
-                    <div className="flex flex-wrap items-center justify-between mb-3">
-                      <span className="text-blue-300">{exp.company}</span>
-                      <span className="text-gray-400 text-sm">
+                    <div className="flex flex-col sm:items-end gap-1">
+                      <span className="font-mono text-xs text-zinc-300">
                         {exp.period}
                       </span>
-                    </div>
-                    <p className="text-gray-300 mb-4">{exp.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech, i) => (
-                        <span
-                          key={i}
-                          className="text-xs bg-gray-700 px-2 py-1 rounded"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Education */}
-          <div>
-            <h3 className="text-2xl font-semibold mb-8 flex items-center">
-              <span className="bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent mr-2">
-                Education
-              </span>
-            </h3>
-
-            <motion.div
-              className="relative"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              {/* Timeline line */}
-              <div className="absolute left-7 top-1 h-full w-0.5 bg-gradient-to-b from-purple-400 to-blue-500"></div>
-
-              {education.map((edu, index) => (
-                <motion.div
-                  key={index}
-                  variants={itemVariants}
-                  className="mb-10 ml-4 relative"
-                >
-                  {/* Timeline dot */}
-                  <div className="absolute -left-10 top-1 w-14 h-14 rounded-full bg-gray-800 flex items-center justify-center border-2 border-purple-400">
-                    <span className="text-xl">{edu.icon}</span>
-                  </div>
-
-                  <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border-l-4 border-purple-400">
-                    <h4 className="text-xl font-semibold mb-1">{edu.degree}</h4>
-                    <div className="flex flex-wrap items-center justify-between mb-3">
-                      <span className="text-blue-300">{edu.institution}</span>
-                      <span className="text-gray-400 text-sm">
-                        {edu.period}
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                        {exp.type}
                       </span>
                     </div>
-                    <p className="text-gray-300">{edu.description}</p>
                   </div>
-                </motion.div>
+
+                  <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+                    {exp.summary}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-6">
+                    {exp.contributions.map((point, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-sm text-zinc-300"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2 pt-5 border-t border-white/10">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-[11px] px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.02] text-zinc-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+
+        {/* Education & Certifications */}
+        <div className="lg:col-span-5 space-y-10">
+          <div>
+            <FadeIn>
+              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-8">
+                Education
+              </h3>
+            </FadeIn>
+
+            <div className="space-y-5">
+              {EDUCATION.map((edu, idx) => (
+                <FadeIn key={idx} delay={0.15 + idx * 0.06}>
+                  <article className="rounded-2xl border border-white/10 bg-[#111114]/60 p-6 hover:border-white/25 transition-colors duration-300">
+                    <span className="font-mono text-xs text-emerald-400 block mb-2.5">
+                      {edu.period}
+                    </span>
+                    <h4 className="font-serif text-2xl text-[#f4f4f0] mb-1">
+                      {edu.degree}
+                    </h4>
+                    <p className="text-sm text-zinc-300 font-medium mb-3">
+                      {edu.institution}
+                    </p>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      {edu.summary}
+                    </p>
+                  </article>
+                </FadeIn>
               ))}
-            </motion.div>
+            </div>
+          </div>
+
+          <div>
+            <FadeIn delay={0.25}>
+              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-5">
+                Certifications
+              </h3>
+            </FadeIn>
+
+            <div className="space-y-4">
+              {CERTIFICATIONS.map((cert, idx) => (
+                <FadeIn key={idx} delay={0.3 + idx * 0.05}>
+                  <div className="rounded-xl border border-white/10 bg-[#111114]/40 p-5 hover:border-emerald-400/30 transition-colors">
+                    <div className="flex items-baseline justify-between gap-2 mb-1">
+                      <h4 className="text-sm font-medium text-[#f4f4f0]">
+                        {cert.title}
+                      </h4>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400 shrink-0">
+                        {cert.issuer}
+                      </span>
+                    </div>
+                    <p className="font-mono text-xs text-zinc-400 leading-relaxed">
+                      {cert.topics}
+                    </p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
           </div>
         </div>
       </div>

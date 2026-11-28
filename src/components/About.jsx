@@ -1,104 +1,106 @@
-import React from "react";
-import { motion } from "framer-motion";
-import profile from "../assets/Profile.jpg";
+import React, { useRef } from "react";
+import { motion as Motion, useScroll, useTransform } from "framer-motion";
+import { ABOUT_DATA, SITE_META, EASE_EDITORIAL } from "../data/portfolioData";
+import { SectionHeader, FadeIn } from "./MotionPrimitives";
 
 const About = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-    },
-  };
+  const imageContainerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: imageContainerRef,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
   return (
-    <section id="about" className="py-20 px-4 md:px-6">
-      <div className="container mx-auto">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-blue-500 mx-auto"></div>
-        </motion.div>
+    <section id="about" className="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto">
+      <SectionHeader
+        index="01"
+        label="About Me"
+        title="Crafting software with"
+        italicWord="clarity"
+        description="A closer look at my engineering background, product mindset, and what drives my work."
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="flex justify-center"
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left: Editorial Portrait with subtle parallax */}
+        <FadeIn className="lg:col-span-5" y={24}>
+          <div
+            ref={imageContainerRef}
+            className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#111114] group"
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80">
-              {/* Gradient border */}
-              <div className="absolute inset-0 bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 rounded-full p-1 animate-pulse">
-                <div className="w-full h-full bg-gray-800 rounded-full flex items-center justify-center overflow-hidden">
-                  <img
-                    src={profile}
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Decorative elements */}
-              <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-green-400 opacity-70 animate-ping"></div>
-              <div className="absolute -bottom-2 -left-2 w-4 h-4 rounded-full bg-blue-400 opacity-70 animate-pulse"></div>
+            <div className="aspect-[4/5] overflow-hidden">
+              <Motion.img
+                style={{ y: imageY, scale: 1.05 }}
+                src={SITE_META.profileImage}
+                alt={`${SITE_META.name} portrait`}
+                loading="lazy"
+                className="w-full h-full object-cover grayscale-[25%] group-hover:grayscale-0 transition-all duration-700"
+              />
             </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <h3 className="text-2xl font-semibold mb-6">
-              Turning complex code into simple, beautiful user experiences
+            <div className="p-5 border-t border-white/10 flex items-center justify-between bg-[#111114]/90">
+              <div>
+                <p className="text-sm font-medium text-[#f4f4f0]">
+                  {SITE_META.name}
+                </p>
+                <p className="font-mono text-xs text-zinc-400">
+                  {SITE_META.role}
+                </p>
+              </div>
+              <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-emerald-400/30 text-emerald-400 bg-emerald-400/10">
+                {SITE_META.brand}
+              </span>
+            </div>
+          </div>
+        </FadeIn>
+
+        {/* Right: Narrative & Highlights */}
+        <div className="lg:col-span-7 flex flex-col justify-between">
+          <FadeIn delay={0.1}>
+            <h3 className="font-serif text-3xl sm:text-4xl md:text-[2.65rem] leading-[1.15] text-[#f4f4f0] mb-8">
+              {ABOUT_DATA.headline}
             </h3>
-            <p className="text-gray-300 mb-6 leading-relaxed">
-              I'm a passionate full-stack developer with over 2 years of
-              experience specializing in the MERN stack. I enjoy building
-              performant, intuitive, and scalable applications—from sleek
-              front-end interfaces to robust back-end systems.
-            </p>
-            <p className="text-gray-300 mb-8 leading-relaxed">
-              I thrive on turning complex problems into simple, beautiful, and
-              intuitive solutions. When I'm not coding, you can find me
-              exploring new AI technologies, contributing to open-source
-              projects, or hiking in nature.
-            </p>
+          </FadeIn>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-bold text-green-400 mb-2">Frontend</h4>
-                <p className="text-gray-400 text-lg">
-                  React, Redux, Next.js, Tailwind CSS, Framer Motion
-                </p>
-              </div>
-              <div>
-                <h4 className="font-bold text-blue-400 mb-2">Backend</h4>
-                <p className="text-gray-400 text-lg">
-                  Node.js, Express, MongoDB, REST APIs, Redis
-                </p>
-              </div>
+          <div className="space-y-5 text-zinc-400 text-base sm:text-lg leading-relaxed mb-12">
+            {ABOUT_DATA.paragraphs.map((paragraph, index) => (
+              <FadeIn key={index} delay={0.15 + index * 0.08}>
+                <p>{paragraph}</p>
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* Key Highlights Grid */}
+          <FadeIn delay={0.28}>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-white/10">
+              {ABOUT_DATA.highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="p-4 rounded-xl border border-white/10 bg-[#111114]/70 hover:border-emerald-400/40 transition-colors duration-300"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-1.5">
+                    {item.label}
+                  </p>
+                  <p className="text-sm font-medium text-[#f4f4f0]">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
             </div>
-          </motion.div>
+          </FadeIn>
+
+          <FadeIn delay={0.35} className="mt-8">
+            <Motion.a
+              href={SITE_META.resumeUrl}
+              download
+              whileHover={{ x: 4 }}
+              transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <span>Download Full Resume (PDF)</span>
+              <span aria-hidden="true">→</span>
+            </Motion.a>
+          </FadeIn>
         </div>
       </div>
     </section>

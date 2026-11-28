@@ -1,9 +1,6 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import github from "../assets/github.png";
-import gmail from "../assets/gmail.png";
-import linkedin from "../assets/linkedin.png";
-import twitter from "../assets/twitter.png";
+import { SITE_META, SOCIAL_LINKS } from "../data/portfolioData";
+import { SectionHeader, FadeIn } from "./MotionPrimitives";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -11,197 +8,207 @@ const Contact = () => {
     email: "",
     message: "",
   });
+  const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_META.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${SITE_META.email}`;
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log(formData);
-  };
-
-  const socialLinks = [
-    {
-      name: "GitHub",
-      url: "https://github.com/Sameer-kumar-708",
-      icon: github,
-      isImage: true,
-    },
-    {
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/sameer-kumar-394073315/",
-      icon: linkedin,
-      isImage: true,
-    },
-    {
-      name: "Email",
-      url: "sameerkum.dev01@gmail.com",
-      icon: gmail,
-      isImage: true,
-    },
-    {
-      name: "Twitter",
-      url: "https://x.com/Sameer_kumar123?t=_H_4tHEkL-ar5xhMhtYzeg&s=09",
-      icon: twitter,
-      isImage: true,
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-    },
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
   };
 
   return (
-    <section id="contact" className="py-20 px-4 md:px-6">
-      <div className="container mx-auto">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-blue-500 mx-auto"></div>
-        </motion.div>
+    <section
+      id="contact"
+      className="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10"
+    >
+      <SectionHeader
+        index="06"
+        label="Get In Touch"
+        title="Let's build something"
+        italicWord="meaningful"
+        description="Open to full-time roles, internships, and select freelance collaborations."
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        {/* Left: Direct Channels & Resume */}
+        <div className="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <FadeIn>
+              <p className="text-zinc-300 text-lg sm:text-xl leading-relaxed mb-8 max-w-lg">
+                Have a product idea, engineering role, or collaboration in mind?
+                Reach out directly—I&apos;d love to hear from you.
+              </p>
+            </FadeIn>
+
+            {/* Primary Email CTA */}
+            <FadeIn delay={0.1}>
+              <div className="p-6 rounded-2xl border border-white/10 bg-[#111114]/80 mb-6">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 block mb-2">
+                  Direct Email
+                </span>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <a
+                    href={`mailto:${SITE_META.email}`}
+                    className="font-serif text-2xl sm:text-3xl text-[#f4f4f0] hover:text-emerald-400 transition-colors break-all"
+                  >
+                    {SITE_META.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:border-emerald-400/60 hover:text-emerald-300 transition-colors shrink-0"
+                  >
+                    {copied ? "Copied ✓" : "Copy"}
+                  </button>
+                </div>
+                <p className="font-mono text-xs text-zinc-500 mt-3">
+                  Phone: {SITE_META.phone}
+                </p>
+              </div>
+            </FadeIn>
+
+            {/* Social Links & Resume */}
+            <FadeIn delay={0.18}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between p-4 rounded-xl border border-white/10 bg-[#111114]/50 hover:border-emerald-400/40 hover:bg-[#111114] transition-all duration-300"
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-[#f4f4f0] group-hover:text-emerald-400 transition-colors">
+                        {social.name}
+                      </p>
+                      <p className="font-mono text-xs text-zinc-500">
+                        {social.handle}
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    >
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+
+              <a
+                href={SITE_META.resumeUrl}
+                download
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[#f4f4f0] text-[#09090b] font-medium text-sm hover:bg-emerald-400 transition-colors duration-300"
+              >
+                <span>Download Resume</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </FadeIn>
+          </div>
+        </div>
+
+        {/* Right: Clean Editorial Inquiry Form */}
+        <FadeIn delay={0.15} className="lg:col-span-6">
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-white/10 bg-[#111114]/80 p-6 sm:p-10 space-y-6"
           >
-            <h3 className="text-2xl font-semibold mb-6">Let's work together</h3>
-            <p className="text-gray-300 mb-8 leading-relaxed">
-              I'm currently available for freelance work and open to full-time
-              opportunities. If you have a project that you want to get started
-              or think you need my help with something, then get in touch.
-            </p>
-
-            <div className="mb-8">
-              <h4 className="text-lg font-semibold mb-4 text-green-400">
-                Contact Information
-              </h4>
-              <p className="text-gray-300 mb-2">📧 sameerkum.dev01@gmail.com</p>
-              <p className="text-gray-300">📱 +917408704537</p>
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2"
+              >
+                Your Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Jane Doe"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#09090b] border border-white/10 text-[#f4f4f0] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400 transition-colors"
+              />
             </div>
 
             <div>
-              <h4 className="text-lg font-semibold mb-4 text-blue-400">
-                Follow Me
-              </h4>
-              <div className="flex space-x-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={index}
-                    href={social.url}
-                    className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gradient-to-r from-green-400 to-blue-500 transition-all"
-                    whileHover={{ y: -5 }}
-                    whileTap={{ scale: 0.95 }}
-                    title={social.name}
-                  >
-                    {social.isImage ? (
-                      <img
-                        src={social.icon}
-                        alt={social.name}
-                        className="w-6 h-6 object-contain"
-                      />
-                    ) : (
-                      <i className={`${social.icon} text-white text-xl`}></i>
-                    )}
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <form
-              onSubmit={handleSubmit}
-              className="bg-gray-800/50 backdrop-blur-sm p-8 rounded-xl"
-            >
-              <div className="mb-6">
-                <label htmlFor="name" className="block text-gray-300 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 text-white"
-                  required
-                />
-              </div>
-
-              <div className="mb-6">
-                <label htmlFor="email" className="block text-gray-300 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 text-white"
-                  required
-                />
-              </div>
-
-              <div className="mb-6">
-                <label htmlFor="message" className="block text-gray-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="5"
-                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 text-white"
-                  required
-                ></textarea>
-              </div>
-
-              <motion.button
-                type="submit"
-                className="w-full py-3 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg font-medium text-white shadow-lg hover:shadow-green-500/30 transition-all"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <label
+                htmlFor="contact-email"
+                className="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2"
               >
-                Send Message
-              </motion.button>
-            </form>
-          </motion.div>
-        </div>
+                Email Address
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="jane@company.com"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#09090b] border border-white/10 text-[#f4f4f0] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400 transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                required
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Tell me about your project or opportunity..."
+                className="w-full px-4 py-3.5 rounded-xl bg-[#09090b] border border-white/10 text-[#f4f4f0] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400 transition-colors resize-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-4 rounded-full bg-emerald-400 text-[#09090b] font-mono text-xs uppercase tracking-widest font-semibold hover:bg-emerald-300 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            >
+              Send Message ↗
+            </button>
+
+            {submitted && (
+              <p className="font-mono text-xs text-emerald-400 text-center">
+                Opening your email client with your message pre-filled.
+              </p>
+            )}
+          </form>
+        </FadeIn>
       </div>
     </section>
   );
